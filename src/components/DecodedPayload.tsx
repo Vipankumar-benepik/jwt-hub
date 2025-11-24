@@ -45,7 +45,7 @@ export function DecodedPayload({
 
   return (
     <Card 
-      className="glass-card p-6 border-l-4 border-l-payload-panel transition-all cursor-pointer hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:scale-[1.02]"
+      className="glass-card p-6 border-l-4 border-l-payload-panel transition-all cursor-pointer"
       onMouseEnter={() => onHover?.(true)}
       onMouseLeave={() => onHover?.(false)}
     >

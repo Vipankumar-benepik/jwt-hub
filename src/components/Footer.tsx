@@ -10,7 +10,7 @@ export const Footer = () => {
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Shield className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg">JWT Tools</span>
+              <span className="font-bold text-lg">JWT Decode Online</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Advanced JWT decoding, verification, and analysis platform for developers.
@@ -97,7 +97,7 @@ export const Footer = () => {
 
         {/* Copyright */}
         <div className="border-t border-border mt-8 pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} JWT Tools. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} JWT Decode Online. All rights reserved.</p>
         </div>
       </div>
     </footer>

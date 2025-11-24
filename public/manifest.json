@@ -1,6 +1,6 @@
 {
-  "name": "JWT Decoder & Verifier",
-  "short_name": "JWT Decoder",
+  "name": "JWT Decode Online",
+  "short_name": "JWT Decode",
   "description": "Professional JWT decoder and verifier with real-time validation, claim editing, and signature verification",
   "start_url": "/",
   "display": "standalone",
