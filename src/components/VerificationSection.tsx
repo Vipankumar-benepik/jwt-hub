@@ -72,7 +72,7 @@ export function VerificationSection({
 
   return (
     <Card 
-      className="glass-card p-6 transition-all cursor-pointer"
+      className="glass-card p-6 transition-all hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:scale-[1.02] cursor-pointer"
       onMouseEnter={() => onHover?.(true)}
       onMouseLeave={() => onHover?.(false)}
     >

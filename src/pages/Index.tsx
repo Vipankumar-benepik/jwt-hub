@@ -256,7 +256,7 @@ const Index = () => {
               <Shield className="h-8 w-8 text-primary" />
               <div className="hidden sm:block">
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  JWT Decode Online
+                  JWT Decoder & Verifier
                 </h1>
               </div>
             </Link>
