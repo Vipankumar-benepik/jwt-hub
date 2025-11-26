@@ -33,10 +33,36 @@ export const verifyToken = async (
   algorithm: Algorithm
 ): Promise<{ valid: boolean; error?: string }> => {
   try {
+    // First, decode the token header to get the actual algorithm used
+    const decodedHeader = decodeProtectedHeader(token) as JwtHeader;
+    const tokenAlgorithm = decodedHeader.alg as Algorithm;
+    
+    // Check if the UI-selected algorithm matches the token's algorithm
+    if (tokenAlgorithm !== algorithm) {
+      return { 
+        valid: false, 
+        error: `Algorithm mismatch. Token uses ${tokenAlgorithm} but verification attempted with ${algorithm}` 
+      };
+    }
+
     const secretKey = new TextEncoder().encode(secret);
-    await jwtVerify(token, secretKey, { algorithms: [algorithm] });
+    
+    // Verify using the token's actual algorithm
+    await jwtVerify(token, secretKey, { 
+      algorithms: [tokenAlgorithm] // Use the algorithm from the token header
+    });
+    
     return { valid: true };
   } catch (error: any) {
+    // Provide more specific error messages
+    if (error.code === 'ERR_JWT_EXPIRED') {
+      return { valid: false, error: "Token has expired" };
+    } else if (error.code === 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED') {
+      return { valid: false, error: "Invalid signature" };
+    } else if (error.code === 'ERR_JWT_INVALID') {
+      return { valid: false, error: "Invalid token" };
+    }
+    
     return { valid: false, error: error.message || "Verification failed" };
   }
 };

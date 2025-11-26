@@ -61,7 +61,7 @@ const Index = () => {
       if (cleanToken.toLowerCase().startsWith('bearer ')) {
         cleanToken = cleanToken.substring(7).trim();
       }
-      
+
       const result = decodeToken(cleanToken);
       if (result) {
         setDecoded(result);
@@ -83,10 +83,13 @@ const Index = () => {
     }
   }, [token, toast]);
 
+  // In the handleVerify function, change this:
   const handleVerify = async () => {
     if (!token.trim()) return;
 
-    const result = await verifyToken(token, secret, algorithm);
+    // Use the algorithm from the decoded token header, not the UI selection
+    const tokenAlgorithm = decoded?.header.alg as Algorithm || algorithm;
+    const result = await verifyToken(token, secret, tokenAlgorithm);
     setVerificationResult(result);
 
     toast({
@@ -106,7 +109,7 @@ const Index = () => {
     try {
       const newToken = await encodeToken(decoded.header, newPayload, secret);
       setToken(newToken);
-      
+
       toast({
         title: "Token Updated",
         description: `${claim.toUpperCase()} claim updated successfully`,
@@ -134,7 +137,7 @@ const Index = () => {
     try {
       const newToken = await encodeToken(decoded.header, newPayload, secret);
       setToken(newToken);
-      
+
       toast({
         title: "Claims Added",
         description: "Standard claims have been applied",
@@ -150,14 +153,14 @@ const Index = () => {
 
   const handleAlgorithmChange = async (alg: Algorithm) => {
     if (!decoded) return;
-    
+
     setAlgorithm(alg);
     const newHeader = { ...decoded.header, alg };
-    
+
     try {
       const newToken = await encodeToken(newHeader, decoded.payload, secret);
       setToken(newToken);
-      
+
       toast({
         title: "Algorithm Changed",
         description: `Token algorithm updated to ${alg}`,
@@ -266,8 +269,8 @@ const Index = () => {
               <NavigationMenu className="hidden lg:flex">
                 <NavigationMenuList className="gap-1">
                   <NavigationMenuItem>
-                    <Link 
-                      to="/" 
+                    <Link
+                      to="/"
                       className="px-4 py-2 text-sm font-medium text-foreground hover:text-blue-500 transition-colors duration-200 relative group"
                     >
                       Home
@@ -275,8 +278,8 @@ const Index = () => {
                     </Link>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                    <Link 
-                      to="/about-us" 
+                    <Link
+                      to="/about-us"
                       className="px-4 py-2 text-sm font-medium text-foreground hover:text-blue-500 transition-colors duration-200 relative group"
                     >
                       About
@@ -284,8 +287,8 @@ const Index = () => {
                     </Link>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                    <Link 
-                      to="/contact-us" 
+                    <Link
+                      to="/contact-us"
                       className="px-4 py-2 text-sm font-medium text-foreground hover:text-blue-500 transition-colors duration-200 relative group"
                     >
                       Contact
@@ -297,7 +300,7 @@ const Index = () => {
 
               <ThemeToggle />
               <HelpDialog />
-              
+
               {/* Mobile Menu */}
               <Sheet>
                 <SheetTrigger asChild>
@@ -307,39 +310,39 @@ const Index = () => {
                 </SheetTrigger>
                 <SheetContent side="right" className="w-64">
                   <nav className="flex flex-col gap-4 mt-8">
-                    <Link 
-                      to="/" 
+                    <Link
+                      to="/"
                       className="text-lg font-medium hover:text-blue-500 transition-colors duration-200"
                     >
                       Home
                     </Link>
-                    <Link 
-                      to="/about-us" 
+                    <Link
+                      to="/about-us"
                       className="text-lg font-medium hover:text-blue-500 transition-colors duration-200"
                     >
                       About Us
                     </Link>
-                    <Link 
-                      to="/contact-us" 
+                    <Link
+                      to="/contact-us"
                       className="text-lg font-medium hover:text-blue-500 transition-colors duration-200"
                     >
                       Contact Us
                     </Link>
                     <div className="border-t border-border pt-4 mt-4">
-                      <Link 
-                        to="/privacy-policy" 
+                      <Link
+                        to="/privacy-policy"
                         className="text-sm text-muted-foreground hover:text-primary transition-colors block mb-2"
                       >
                         Privacy Policy
                       </Link>
-                      <Link 
-                        to="/terms-conditions" 
+                      <Link
+                        to="/terms-conditions"
                         className="text-sm text-muted-foreground hover:text-primary transition-colors block mb-2"
                       >
                         Terms & Conditions
                       </Link>
-                      <Link 
-                        to="/disclaimer" 
+                      <Link
+                        to="/disclaimer"
                         className="text-sm text-muted-foreground hover:text-primary transition-colors block"
                       >
                         Disclaimer
@@ -365,9 +368,9 @@ const Index = () => {
                 <History className="h-4 w-4" />
                 <span className="hidden sm:inline">History</span>
               </Button>
-              <Button 
-                variant="ghost" 
-                size="sm" 
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={clearAll}
                 className="gap-2"
               >
@@ -390,8 +393,8 @@ const Index = () => {
       <main className="container mx-auto px-4 py-8 flex-1">
         {/* Full Width JWT Input */}
         <div className="mb-6">
-          <JwtInput 
-            value={token} 
+          <JwtInput
+            value={token}
             onChange={setToken}
             highlightSection={highlightSection}
           />

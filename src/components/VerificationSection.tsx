@@ -39,36 +39,55 @@ export function VerificationSection({
 
   // Base64url encoding/decoding helpers
   const base64urlEncode = (str: string): string => {
-    return btoa(str)
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=/g, '');
+    try {
+      return btoa(str)
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=/g, '');
+    } catch {
+      return str;
+    }
   };
 
   const base64urlDecode = (str: string): string => {
-    // Add padding if needed
-    let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (base64.length % 4) {
-      base64 += '=';
-    }
-    return atob(base64);
-  };
-
-  const handleSecretChange = (value: string) => {
-    if (isBase64) {
-      // Convert from base64url to string
-      try {
-        const decoded = base64urlDecode(value);
-        onSecretChange(decoded);
-      } catch {
-        onSecretChange(value);
+    try {
+      // Add padding if needed
+      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) {
+        base64 += '=';
       }
-    } else {
-      onSecretChange(value);
+      return atob(base64);
+    } catch {
+      return str;
     }
   };
 
-  const displaySecret = isBase64 && secret ? base64urlEncode(secret) : secret;
+  const handleVerify = () => {
+    let finalSecret = secret;
+    
+    // If base64 mode is enabled, decode the secret before verification
+    if (isBase64 && secret) {
+      try {
+        finalSecret = base64urlDecode(secret);
+      } catch {
+        // If decoding fails, use the original secret
+        finalSecret = secret;
+      }
+    }
+    
+    // Pass the final secret to parent for verification
+    // We need to trigger verification with the processed secret
+    if (finalSecret !== secret) {
+      // Create a temporary callback with the processed secret
+      const verifyWithProcessedSecret = () => {
+        onSecretChange(finalSecret);
+        onVerify();
+      };
+      verifyWithProcessedSecret();
+    } else {
+      onVerify();
+    }
+  };
 
   return (
     <Card 
@@ -89,7 +108,7 @@ export function VerificationSection({
             </Label>
             <div className="flex items-center gap-2">
               <Label htmlFor="base64-toggle" className="text-xs text-muted-foreground cursor-pointer">
-                Base64
+                Base64 Secret
               </Label>
               <Switch
                 id="base64-toggle"
@@ -102,9 +121,9 @@ export function VerificationSection({
             <Input
               id="secret-input"
               type={showSecret ? "text" : "password"}
-              value={displaySecret}
-              onChange={(e) => handleSecretChange(e.target.value)}
-              placeholder="Enter your secret key"
+              value={secret} // Always show the original user input
+              onChange={(e) => onSecretChange(e.target.value)}
+              placeholder={isBase64 ? "Enter base64 encoded secret" : "Enter your secret key"}
               className="font-mono pr-10"
             />
             <Button
@@ -121,6 +140,11 @@ export function VerificationSection({
               )}
             </Button>
           </div>
+          {isBase64 && (
+            <p className="text-xs text-muted-foreground mt-1">
+              Secret will be automatically decoded from base64 during verification
+            </p>
+          )}
         </div>
 
         <div>
@@ -141,7 +165,7 @@ export function VerificationSection({
           </Select>
         </div>
 
-        <Button onClick={onVerify} className="w-full">
+        <Button onClick={handleVerify} className="w-full">
           Verify JWT
         </Button>
 

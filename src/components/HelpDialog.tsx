@@ -44,7 +44,7 @@ export function HelpDialog() {
         <DialogHeader>
           <DialogTitle className="text-2xl">Feature Guide</DialogTitle>
           <DialogDescription>
-            Learn about the main features of JWT Decoder & Verifier
+            Learn about the main features of JWT Decode Online
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="h-[60vh] pr-4">

@@ -150,11 +150,11 @@ export function DecodedPayload({
                         {formatTimestamp(payload.exp)}
                       </div>
                       <div className="flex items-center justify-between mt-3 p-2 bg-background/50 rounded-md">
-                        <span className="text-xs font-medium">Status:</span>
+                        <span className="text-xs font-medium">Time remains:</span>
                         <span
                           className={`text-xs font-bold ${
                             Math.floor(Date.now() / 1000) > payload.exp
-                              ? "text-destructive"
+                              ? "text-red-500"
                               : "text-success"
                           }`}
                         >

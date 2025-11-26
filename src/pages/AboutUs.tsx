@@ -16,7 +16,7 @@ const AboutUs = () => {
               <Shield className="h-8 w-8 text-primary" />
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  JWT Decoder & Verifier
+                  JWT Decode Online
                 </h1>
               </div>
             </Link>

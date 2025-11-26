@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'JWT Decoder & Verifier',
+        name: 'JWT Decode Online',
         short_name: 'JWT Decoder',
         description: 'Professional JWT decoder and verifier with real-time validation',
         theme_color: '#0891b2',

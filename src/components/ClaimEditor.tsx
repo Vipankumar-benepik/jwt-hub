@@ -66,7 +66,7 @@ export function ClaimEditor({ claim, value, onChange }: ClaimEditorProps) {
 
       {claim === "exp" && value && (
         <div className="flex items-center justify-between p-2 bg-background rounded-md">
-          <span className="text-sm font-medium">Status:</span>
+          <span className="text-sm font-medium">Time remains:</span>
           <span
             className={`text-sm font-bold ${
               Math.floor(Date.now() / 1000) > value

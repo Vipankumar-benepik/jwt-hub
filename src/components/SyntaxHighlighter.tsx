@@ -109,9 +109,15 @@ export function SyntaxHighlighter({ code, language }: SyntaxHighlighterProps) {
             .find((pos) => pos > i);
           const end = nextStyled || line.length;
           const text = line.substring(i, end);
+          
+          // Convert spaces to non-breaking spaces to preserve indentation
+          const formattedText = text.split('').map((char, charIndex) => 
+            char === ' ' ? '\u00A0' : char
+          ).join('');
+          
           highlightedLine.push(
             <span key={`${lineIndex}-${i}`} className="text-foreground">
-              {text}
+              {formattedText}
             </span>
           );
           i = end;
@@ -119,13 +125,21 @@ export function SyntaxHighlighter({ code, language }: SyntaxHighlighterProps) {
       }
 
       return (
-        <div key={lineIndex}>
+        <div key={lineIndex} className="whitespace-pre">
           {highlightedLine}
-          {'\n'}
         </div>
       );
     });
   }, [code, language]);
 
-  return <div className="font-mono text-sm">{highlightedCode}</div>;
+  return (
+    <div 
+      className="font-mono text-sm whitespace-pre overflow-x-auto"
+      style={{ 
+        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+      }}
+    >
+      {highlightedCode}
+    </div>
+  );
 }
